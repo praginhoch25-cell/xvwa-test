@@ -1,5 +1,7 @@
 <?php
 $XVWA_WEBROOT = "";
+$mail_password = "tHVQA4mPaM2thA";
+$api_secret_key = "572e60a4b46b52b28e04f88f376bd21d";
 $host = "localhost";
 $dbname = 'xvwa';
 $user = "root";
