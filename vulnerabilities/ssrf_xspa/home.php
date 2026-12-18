@@ -30,10 +30,14 @@
             <?php
                 $image = "";
                 if(isset($_POST['img_url'])){
-                    $remote_content = file_get_contents($_POST['img_url']);
+                    $img_url = $_POST['img_url'];
+                    $parts = parse_url($img_url);
+                    $ip = isset($parts['host']) ? gethostbyname($parts['host']) : '';
+                    $ok = isset($parts['scheme']) && in_array($parts['scheme'], array('http', 'https'), true) && filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE);
+                    $remote_content = $ok ? file_get_contents($img_url) : '';
                     $filename = "../../img/".rand()."img1.jpg";
                     file_put_contents($filename, $remote_content);
-                    echo $_POST['img_url']."<br>";
+                    echo htmlspecialchars($_POST['img_url'], ENT_QUOTES, 'UTF-8')."<br>";
                     $image = "<img src=\"".$filename."\" width=\"100\" height=\"100\" />";
                 }
                 echo $image;
