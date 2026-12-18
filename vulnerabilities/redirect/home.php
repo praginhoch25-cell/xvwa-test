@@ -25,7 +25,9 @@
                     
                     if (isset($_GET['forward'])){
                         $forward=$_GET['forward'];
-                        if (strlen($forward)>0){
+		$allowed_hosts = array('www.webappsec.org');
+		$forward_host = parse_url($forward, PHP_URL_HOST);
+                        if (strlen($forward)>0 && in_array($forward_host, $allowed_hosts, true)){
                             ob_start();
                             ob_end_flush(); 
                             header("Location: ".$forward);
