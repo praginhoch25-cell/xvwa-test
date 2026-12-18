@@ -29,13 +29,13 @@ jection">https://www.owasp.org/index.php/PHP_Object_Injection</a></p></strong>
 
                                 function __wakeup(){
                                     if(isset($this->inject)){
-                                        eval($this->inject);
+                                        $this->inject = null;
                                     }
                                 }
                             }
                             if(isset($_REQUEST['r'])){  
 
-                                $var1=unserialize($_REQUEST['r']);
+                                $var1=unserialize($_REQUEST['r'], array('allowed_classes' => false));
                                 
 
                                 if(is_array($var1)){ 
