@@ -32,15 +32,19 @@
             <?php
             if (isset($_REQUEST['target'])) {
                 $target = $_REQUEST['target'];
+                if (!filter_var($target, FILTER_VALIDATE_IP) && !filter_var($target, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) {
+                    echo 'Invalid target';
+                    $target = '';
+                }
                 if($target){
                     if (stristr(php_uname('s'), 'Windows NT')) { 
             
-                    $cmd = shell_exec( 'ping  ' . $target );
-                    echo '<pre>'.$cmd.'</pre>';
+                    $cmd = shell_exec( 'ping  ' . escapeshellarg($target) );
+                    echo '<pre>'.htmlspecialchars((string)$cmd, ENT_QUOTES, 'UTF-8').'</pre>';
 
                     } else { 
-                        $cmd = shell_exec( 'ping  -c 3 ' . $target );
-                        echo '<pre>'.$cmd.'</pre>';
+                        $cmd = shell_exec( 'ping  -c 3 ' . escapeshellarg($target) );
+                        echo '<pre>'.htmlspecialchars((string)$cmd, ENT_QUOTES, 'UTF-8').'</pre>';
                     }
                 }
             }
