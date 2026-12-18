@@ -5,10 +5,10 @@
         <img class="img-responsive" src="http://placehold.it/800x300" alt="">
     -->
     <div class="caption-full">
-        <h4><a href="#">SQL Injection – Error Based</a></h4>
+        <h4><a href="#">SQL Injection â€“ Error Based</a></h4>
         
         <p align="justify">
-        SQL injection considerably one of the most critical issues in application security is an attack technique by which a malicious user can run SQL code with the privilege on which the application is configured. Error based SQL injections are easy to detect and exploit further. It responds to user’s request with detailed backend error messages. These error messages are generated because of specially designed user requests such that it breaks the SQL query syntax used in the application. 
+        SQL injection considerably one of the most critical issues in application security is an attack technique by which a malicious user can run SQL code with the privilege on which the application is configured. Error based SQL injections are easy to detect and exploit further. It responds to userâ€™s request with detailed backend error messages. These error messages are generated because of specially designed user requests such that it breaks the SQL query syntax used in the application. 
         </p>
         <p>Read more about SQL Injection <br>
         <strong><a target="_blank" href="https://www.owasp.org/index.php/SQL_Injection">https://www.owasp.org/index.php/SQL_Injection</a></p></strong>
@@ -53,12 +53,18 @@
                                 echo "<li class=\"cross\">Error! Can not use both search and itemcode option. Search using either of these optoins.</li>";
                                 echo "</ul>";
                             }else if($item){
-                                $sql = "select * from caffaine where itemid = ".$item;
-                                $result = $conn->query($sql);
+                                $stmt = $conn->prepare("select * from caffaine where itemid = ?");
+                                $itemId = (int)$item;
+                                $stmt->bind_param("i", $itemId);
+                                $stmt->execute();
+                                $result = $stmt->get_result();
                                 $isSearch = true;
                             }else if($search){
-                                $sql = "SELECT * FROM caffaine WHERE itemname LIKE '%" . $search . "%' OR itemdesc LIKE '%" . $search . "%' OR categ LIKE '%" . $search . "%'";
-                                $result = $conn->query($sql);
+                                $like = "%" . $search . "%";
+                                $stmt = $conn->prepare("SELECT * FROM caffaine WHERE itemname LIKE ? OR itemdesc LIKE ? OR categ LIKE ?");
+                                $stmt->bind_param("sss", $like, $like, $like);
+                                $stmt->execute();
+                                $result = $stmt->get_result();
                                 $isSearch = true;
                             }
                             if($isSearch){
